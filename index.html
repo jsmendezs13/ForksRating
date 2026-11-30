@@ -306,7 +306,7 @@ let VIEW = 'restaurants', DISHES = null, DISHES_STATE = 'idle', CATS = [], CAT =
 // with each other. They come with migration 52 (NOTES and the dishes' hh/brunch/veg/ayce); before it, no buttons.
 let ONLY = new Set(), NOTES = {}, OPTS_READY = false;
 const OPTS = { food:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['veg', '🌱', 'Veggie'], ['ayce', '🍽️', 'All you can eat']],
-               drinks:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['ayce', '♾️', 'Bottomless']] };
+               drinks:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['ayce', '♾️', 'All you can drink']] };   // 30 Nov 01:42: "instead of Bottomless, set All you can drink"
 const isList = () => VIEW === 'dishes' || VIEW === 'drinks';
 const SIDE = () => VIEW === 'drinks' ? 'drinks' : 'food';
 
@@ -401,13 +401,13 @@ function dishRating(d){
        + '<b>' + Number(d.score).toFixed(1) + '</b> · ' + n + '</div>';
 }
 function dishText(d, r){ return norm([d.name, d.desc, d.protein, catLabel(d.cat), r.name, r.neighborhood, r.cuisine,
-  d.hh != null ? 'happy hour' : '', d.brunch ? 'brunch' : '', d.veg ? 'veggie vegetarian' : '', d.ayce ? 'all you can eat bottomless' : ''].join(' ')); }
+  d.hh != null ? 'happy hour' : '', d.brunch ? 'brunch' : '', d.veg ? 'veggie vegetarian' : '', d.ayce ? 'all you can eat drink bottomless' : ''].join(' ')); }
 const sideOf = d => { const c = CATS.find(x => x.key === d.cat); return c && c.side === 'drinks' ? 'drinks' : 'food'; };
 const OPT_TEST = { hh:d => d.hh != null || d.menu === 'happy-hour', brunch:d => !!d.brunch || d.menu === 'brunch', veg:d => !!d.veg, ayce:d => !!d.ayce };
 const optsHere = () => OPTS_READY ? OPTS[SIDE()] : [];
 const onOpts = (list, set) => list.filter(d => [...set].every(o => !OPT_TEST[o] || !optsHere().some(x => x[0] === o) || OPT_TEST[o](d)));
 // in the Happy Hour (the button pressed), a dish's price is its Happy Hour price
-const priceNow = d => ONLY.has('hh') && d.hh != null ? Number(d.hh) : Number(d.price);
+const priceNow = d => ONLY.has('hh') && d.hh != null ? Number(d.hh) : d.bl != null && (ONLY.has('ayce') || ONLY.has('brunch')) ? Number(d.bl) : Number(d.price);
 function dishOrder(a, b){
   const ra = BY(a.r), rb = BY(b.r), pa = priceNow(a), pb = priceNow(b);
   const price = (Number.isFinite(pa) ? pa : 1e9) - (Number.isFinite(pb) ? pb : 1e9);
@@ -467,10 +467,13 @@ function renderDishes(){
   } else {
     cards.innerHTML = notes + DSHOWN.slice(0, DLIMIT).map(d => {
       const r = BY(d.r), site = okSite(r.site), hhNow = ONLY.has('hh') && d.hh != null && d.menu !== 'happy-hour';
+      // migration 53: a drink of the Menu in the restaurant's Bottomless, with Brunch or All you can drink pressed: its Bottomless price
+      const blNow = !hhNow && d.bl != null && (ONLY.has('ayce') || ONLY.has('brunch'));
       const money2 = hhNow ? money(d.hh) + (Number(d.price) !== Number(d.hh) && d.price != null ? '<s aria-label="regular price ' + money(d.price) + '">' + money(d.price) + '</s>' : '')
+        : blNow ? money(d.bl)
         : d.price != null ? (d.how ? '<i>' + esc(d.how) + '</i> ' : '') + money(d.price) : '';
       const tag = (d.menu === 'happy-hour' || hhNow ? '<span class="dt hh">Happy Hour</span>' : d.menu === 'brunch' ? '<span class="dt">Brunch</span>' : '')
-        + (d.ayce ? ' <span class="dt ay">' + (drinks ? 'Bottomless' : 'All you can eat') + '</span>' : '');
+        + (d.ayce ? ' <span class="dt ay">' + (drinks ? 'All you can drink' : 'All you can eat') + '</span>' : '');
       const href = site ? site + '/menu?dish=' + encodeURIComponent(d.slug) : null;
       return (href ? '<a class="dcard" href="' + esc(href) + '" target="_blank" rel="noopener" data-r="' + esc(d.r) + '">' : '<div class="dcard" data-r="' + esc(d.r) + '">')
         + '<div class="dph">' + dishPhoto(d, r, 384) + '</div>'
