@@ -10,7 +10,15 @@
 <meta property="og:description" content="Where New York eats, rated one dish at a time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://forksrating.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23F5EEE3' stroke='%232B211A' stroke-width='2'/%3E%3Cpath d='M13 9v8a7 7 0 0 0 5.6 6.9V33h2.8V23.9A7 7 0 0 0 27 17V9h-2.3v8h-2.2V12.5h-2.2V17h-.6V12.5h-2.2V17h-2.2V9z' fill='%232B211A'/%3E%3Cpath d='M20 3.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z' fill='%23C8170D'/%3E%3C/svg%3E">
+<!-- 30 Nov 2026: the Fork's Rating logo (Sebastian's steak on a fork) as the browser's icon, the phone's and the link preview -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://forksrating.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fork's Rating: where New York eats, rated one dish at a time">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,6 +45,7 @@ img{max-width:100%}
 .top{display:flex;align-items:center;gap:28px;padding:18px 40px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:500}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:-.3px;text-decoration:none;white-space:nowrap}
 .brand em{font-style:normal;color:var(--red)}
+.brand .logo{display:block;height:42px;width:auto;flex:none}
 .top nav{margin-left:auto;display:flex;gap:26px;font-size:14.5px}
 .top nav a{color:var(--mute);text-decoration:none}.top nav a:hover{color:var(--ink)}
 .cta{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -57,10 +66,27 @@ h1 span{color:var(--red)}
 .count{font-size:13px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
 
 /* 29 Nov 2026 (migration 51): Restaurants | Dishes, the dishes' parts (chips) and a dish in the list */
-.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:12px;padding:4px;margin:22px 0 0;min-width:280px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr 1fr;background:var(--chip);border-radius:12px;padding:4px;margin:22px 0 0;min-width:360px}
 .seg button{padding:9px 18px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--mute)}
 .seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .seg + .bar{margin-top:12px}
+/* 30 Nov 2026 (Sebastian's pick A): Happy Hour, Brunch, Veggie, All you can eat — buttons above the kinds; they mix */
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts[hidden]{display:none}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:600 13.5px/1.15 var(--sans);text-align:center;cursor:pointer}
+.opt .oi{font-size:19px;line-height:1.1}
+.opt small{font-weight:500;font-size:11.5px;color:var(--mute)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.opt[aria-pressed="true"] small{color:rgba(245,238,227,.75)}
+.opt:disabled{opacity:.42;cursor:default;border-style:dashed}
+.opt:focus-visible,.seg button:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dt.hh{background:#FFE27A;border-color:#FFE27A;color:var(--ink)}
+.dt.ay{color:#2D6A2E;border-color:rgba(45,106,46,.4)}
+.dp s{font-weight:400;font-size:12.5px;color:var(--mute);margin-left:4px}
+.notes{font-size:12.5px;color:var(--mute);margin:-4px 0 12px;line-height:1.45}
+.notes b{color:var(--ink);font-weight:600}
+.empty .btn{margin-top:12px}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 16px;padding:2px 1px 4px;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap;background:var(--paper);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-size:13.5px;color:var(--ink)}
@@ -172,7 +198,8 @@ body.locked{overflow:hidden}
   .top{padding:14px 16px;gap:12px}
   .top nav{display:none}
   .cta{margin-left:auto;padding:9px 12px;font-size:13px}
-  .brand{font-size:21px}
+  .brand{font-size:21px;gap:8px}
+  .brand .logo{height:36px}
   .layout{display:flex;flex-direction:column;padding:20px 16px 40px;gap:18px}
   .guide{display:contents}
   .intro{order:1}.mapcol{order:2}.listcol{order:3}
@@ -182,6 +209,9 @@ body.locked{overflow:hidden}
   .mapwrap{position:relative;top:0;height:300px;min-height:0;border-radius:20px}
   .card{grid-template-columns:1fr}
   .seg{display:grid;min-width:0;margin-top:16px}
+  .seg button{padding:9px 6px}
+  .opts{gap:6px;margin:10px 0 0}
+  .opt{font-size:12.5px;min-height:60px;padding:7px 3px}
   .chips{margin:10px 0 0}
   .dcard{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px}
   .dph{height:92px}
@@ -203,10 +233,10 @@ body.locked{overflow:hidden}
 <body>
 <header class="top">
   <a class="brand" href="/" aria-label="Fork's Rating, home">
-    <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#2B211A" stroke-width="2"/><path d="M13 9v8a7 7 0 0 0 5.6 6.9V33h2.8V23.9A7 7 0 0 0 27 17V9h-2.3v8h-2.2V12.5h-2.2V17h-.6V12.5h-2.2V17h-2.2V9z" fill="#2B211A"/><path d="M20 3.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#C8170D"/></svg>
+    <img class="logo" src="/fr-logo.png" width="33" height="42" alt="">
     <span>Fork's <em>Rating</em></span>
   </a>
-  <nav aria-label="On this page"><a href="#map-card">Map</a><a href="?find=restaurants#list" data-view-link="restaurants">Restaurants</a><a href="?find=dishes#list" data-view-link="dishes">Dishes</a><a href="#how">How it works</a></nav>
+  <nav aria-label="On this page"><a href="#map-card">Map</a><a href="?find=restaurants#list" data-view-link="restaurants">Restaurants</a><a href="?find=dishes#list" data-view-link="dishes">Dishes</a><a href="?find=drinks#list" data-view-link="drinks">Drinks</a><a href="#how">How it works</a></nav>
   <a class="cta" href="mailto:advisory@sebsanalytics.com?subject=Fork%27s%20Rating%20for%20my%20restaurant">For restaurants</a>
 </header>
 
@@ -215,10 +245,11 @@ body.locked{overflow:hidden}
     <section class="intro">
       <div class="eyebrow">The New York dish guide</div>
       <h1>Where New York eats, <span>rated one dish at a time.</span></h1>
-      <p class="lead">Real guests rate every plate, not just the place. Find a restaurant or a dish, see its menu and book a table.</p>
+      <p class="lead">Real guests rate every plate, not just the place. Find a restaurant, a dish or a drink, see its menu and book a table.</p>
       <div class="seg" role="tablist" aria-label="Find">
         <button type="button" role="tab" id="tab-restaurants" data-view="restaurants" aria-selected="true" aria-controls="list">Restaurants</button>
         <button type="button" role="tab" id="tab-dishes" data-view="dishes" aria-selected="false" aria-controls="list">Dishes</button>
+        <button type="button" role="tab" id="tab-drinks" data-view="drinks" aria-selected="false" aria-controls="list">Drinks</button>
       </div>
       <div class="bar" role="search">
         <label class="search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -226,6 +257,7 @@ body.locked{overflow:hidden}
         <select id="cuisine" class="sel" aria-label="Cuisine"><option value="">All cuisines</option></select>
         <select id="sort" class="sel" aria-label="Order of the dishes" hidden><option value="best">Best rated</option><option value="price">Lowest price</option></select>
       </div>
+      <div class="opts" id="opts" role="group" aria-label="Show only" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Kinds of dishes" hidden></div>
     </section>
     <section class="listcol" id="list" aria-live="polite">
@@ -268,6 +300,15 @@ let ALL = [], SHOWN = [], MAP = null, MARKERS = {}, OPEN = null;
 // 29 Nov 2026 (migration 51): the dish search. VIEW is what the list shows; the dishes are asked for the first time
 // somebody opens Dishes (fr_dishes()); CAT is the chosen kind of dish ('' = all); SORT 'best' or 'price'.
 let VIEW = 'restaurants', DISHES = null, DISHES_STATE = 'idle', CATS = [], CAT = '', SORT = 'best', DSHOWN = [], DLIMIT = 40;
+// 30 Nov 2026 (Sebastian: "add cocktails, you have them inside the food, and it's not good, also set one more option for
+// happy hour, brunch and veggie"; his pick A, "please add one more, all you can eat"): Dishes and Drinks are two tabs
+// (VIEW 'dishes' or 'drinks'); ONLY holds the buttons pressed ('hh', 'brunch', 'veg', 'ayce'), which mix with a kind and
+// with each other. They come with migration 52 (NOTES and the dishes' hh/brunch/veg/ayce); before it, no buttons.
+let ONLY = new Set(), NOTES = {}, OPTS_READY = false;
+const OPTS = { food:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['veg', '🌱', 'Veggie'], ['ayce', '🍽️', 'All you can eat']],
+               drinks:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['ayce', '♾️', 'Bottomless']] };
+const isList = () => VIEW === 'dishes' || VIEW === 'drinks';
+const SIDE = () => VIEW === 'drinks' ? 'drinks' : 'food';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -320,7 +361,7 @@ function buttons(r, inSheet){
 function badges(r){ return (r.demo ? '<span class="demo" title="Not a real restaurant">DEMO</span>' : '') + (r.grade ? '<span class="grade" title="NYC health inspection grade">' + esc(r.grade) + '</span>' : ''); }
 
 // ── THE LIST ─────────────────────────────────────────────────────────────────
-function render(){ if(VIEW === 'dishes') renderDishes(); else renderRestaurants(); }
+function render(){ if(isList()) renderDishes(); else renderRestaurants(); }
 function renderRestaurants(){
   const q = norm(document.getElementById('q').value).trim(), cu = document.getElementById('cuisine').value;
   SHOWN = ALL.filter(r => (!cu || r.cuisine === cu) && (!q || norm([r.name, r.cuisine, r.neighborhood, r.pick, r.about].join(' ')).includes(q)));
@@ -359,9 +400,16 @@ function dishRating(d){
   return '<div class="rating" aria-label="Rated ' + Number(d.score).toFixed(1) + ' out of 5 by ' + n + (n === 1 ? ' guest' : ' guests') + '">' + stars(d.score)
        + '<b>' + Number(d.score).toFixed(1) + '</b> · ' + n + '</div>';
 }
-function dishText(d, r){ return norm([d.name, d.desc, d.protein, catLabel(d.cat), r.name, r.neighborhood, r.cuisine].join(' ')); }
+function dishText(d, r){ return norm([d.name, d.desc, d.protein, catLabel(d.cat), r.name, r.neighborhood, r.cuisine,
+  d.hh != null ? 'happy hour' : '', d.brunch ? 'brunch' : '', d.veg ? 'veggie vegetarian' : '', d.ayce ? 'all you can eat bottomless' : ''].join(' ')); }
+const sideOf = d => { const c = CATS.find(x => x.key === d.cat); return c && c.side === 'drinks' ? 'drinks' : 'food'; };
+const OPT_TEST = { hh:d => d.hh != null || d.menu === 'happy-hour', brunch:d => !!d.brunch || d.menu === 'brunch', veg:d => !!d.veg, ayce:d => !!d.ayce };
+const optsHere = () => OPTS_READY ? OPTS[SIDE()] : [];
+const onOpts = (list, set) => list.filter(d => [...set].every(o => !OPT_TEST[o] || !optsHere().some(x => x[0] === o) || OPT_TEST[o](d)));
+// in the Happy Hour (the button pressed), a dish's price is its Happy Hour price
+const priceNow = d => ONLY.has('hh') && d.hh != null ? Number(d.hh) : Number(d.price);
 function dishOrder(a, b){
-  const ra = BY(a.r), rb = BY(b.r), pa = Number(a.price), pb = Number(b.price);
+  const ra = BY(a.r), rb = BY(b.r), pa = priceNow(a), pb = priceNow(b);
   const price = (Number.isFinite(pa) ? pa : 1e9) - (Number.isFinite(pb) ? pb : 1e9);
   const best = ((Number(b.count) > 0) - (Number(a.count) > 0)) || ((Number(b.score) || 0) - (Number(a.score) || 0)) || ((Number(b.count) || 0) - (Number(a.count) || 0));
   return (SORT === 'price' ? price || best : best || price) || ((ra && ra.demo) - (rb && rb.demo)) || String(a.name).localeCompare(String(b.name));
@@ -379,26 +427,50 @@ function renderDishes(){
     SHOWN = []; drawPins();
     return;
   }
-  const raw = document.getElementById('q').value, q = norm(raw).trim();
-  const listed = DISHES.filter(d => BY(d.r));
+  const raw = document.getElementById('q').value, q = norm(raw).trim(), side = SIDE(), drinks = side === 'drinks';
+  const word = n => drinks ? (n === 1 ? ' drink' : ' drinks') : (n === 1 ? ' dish' : ' dishes');
+  const listed = DISHES.filter(d => BY(d.r) && sideOf(d) === side);
   const hits = q ? listed.filter(d => dishText(d, BY(d.r)).includes(q)) : listed;
-  // the kinds with something in them (for what is typed), food first, then drinks
-  const counts = {}; hits.forEach(d => { counts[d.cat] = (counts[d.cat] || 0) + 1; });
+  // the buttons: how many there would be with each one pressed (with the others pressed and the kind chosen)
+  const opts = optsHere(), optEl = document.getElementById('opts');
+  [...ONLY].forEach(o => { if(!opts.some(x => x[0] === o)) ONLY.delete(o); });          // Veggie is not a drinks' button
+  optEl.hidden = !opts.length; optEl.classList.toggle('three', opts.length === 3);
+  optEl.innerHTML = opts.map(([k, icon, label]) => {
+    const on = ONLY.has(k), n = onOpts(hits, new Set([...ONLY, k])).filter(d => !CAT || d.cat === CAT).length;
+    return '<button type="button" class="opt" data-opt="' + k + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '')
+      + ' aria-label="' + esc(label) + ', ' + n + word(n) + '"><span class="oi" aria-hidden="true">' + icon + '</span>' + esc(label) + '<small aria-hidden="true">' + n + '</small></button>';
+  }).join('');
+  const pool = onOpts(hits, ONLY);
+  // the kinds of this tab with something in them (for what is typed and the buttons pressed)
+  const counts = {}; pool.forEach(d => { counts[d.cat] = (counts[d.cat] || 0) + 1; });
   if(CAT && !counts[CAT]) counts[CAT] = 0;
-  const kinds = CATS.filter(c => counts[c.key] !== undefined);
-  chips.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="' + (!CAT) + '">All <small>' + hits.length + '</small></button>'
-    + kinds.map((c, i) => '<button type="button" class="chip' + (i && c.side !== kinds[i - 1].side ? ' sep' : '') + '" data-cat="' + esc(c.key) + '" aria-pressed="' + (CAT === c.key) + '">'
+  const kinds = CATS.filter(c => counts[c.key] !== undefined && (c.side === side || c.key === CAT));
+  chips.setAttribute('aria-label', drinks ? 'Kinds of drinks' : 'Kinds of dishes');
+  chips.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="' + (!CAT) + '">All <small>' + pool.length + '</small></button>'
+    + kinds.map(c => '<button type="button" class="chip" data-cat="' + esc(c.key) + '" aria-pressed="' + (CAT === c.key) + '">'
       + esc(c.label) + ' <small>' + counts[c.key] + '</small></button>').join('');
-  DSHOWN = hits.filter(d => !CAT || d.cat === CAT).sort(dishOrder);
+  DSHOWN = pool.filter(d => !CAT || d.cat === CAT).sort(dishOrder);
   const rs = [...new Set(DSHOWN.map(d => d.r))];
-  document.getElementById('count').innerHTML = '<span>' + DSHOWN.length + (DSHOWN.length === 1 ? ' dish' : ' dishes')
+  // when the Happy Hour and the Brunch are served, at the restaurants in the list
+  const when = [['hh', 'Happy Hour'], ['brunch', 'Brunch']].filter(([k]) => ONLY.has(k))
+    .flatMap(([k, label]) => rs.filter(slug => NOTES[slug] && NOTES[slug][k]).map(slug => '<div><b>' + esc(BY(slug).name) + '’s ' + label + ':</b> ' + esc(NOTES[slug][k]) + '</div>'));
+  document.getElementById('count').innerHTML = '<span>' + DSHOWN.length + word(DSHOWN.length)
     + (DSHOWN.length ? ' in ' + rs.length + (rs.length === 1 ? ' restaurant' : ' restaurants') : '') + '</span>';
+  const notes = when.length ? '<div class="notes">' + when.join('') + '</div>' : '';
   if(!DSHOWN.length){
-    cards.innerHTML = '<div class="empty">' + (listed.length ? 'No dish matches “' + esc(raw.trim() || catLabel(CAT)) + '”.' : 'The first dishes are on their way.') + '</div>';
+    const any = q || CAT || ONLY.size;
+    cards.innerHTML = notes + '<div class="empty">' + (!listed.length ? (drinks ? 'The first drinks are on their way.' : 'The first dishes are on their way.')
+      : (drinks ? 'No drink' : 'No dish') + ' matches ' + (raw.trim() ? '“' + esc(raw.trim()) + '”' : 'these choices') + ' yet.')
+      + (listed.length && any ? '<br><button class="btn" type="button" id="clear-d">Show all the' + (drinks ? ' drinks' : ' dishes') + '</button>' : '') + '</div>';
+    const c = document.getElementById('clear-d');
+    if(c) c.addEventListener('click', () => { ONLY.clear(); CAT = ''; document.getElementById('q').value = ''; DLIMIT = 40; renderDishes(); remember(); });
   } else {
-    cards.innerHTML = DSHOWN.slice(0, DLIMIT).map(d => {
-      const r = BY(d.r), site = okSite(r.site), money2 = d.price != null ? (d.how ? '<i>' + esc(d.how) + '</i> ' : '') + money(d.price) : '';
-      const tag = d.menu === 'happy-hour' ? '<span class="dt">Happy Hour</span>' : d.menu === 'brunch' ? '<span class="dt">Brunch</span>' : '';
+    cards.innerHTML = notes + DSHOWN.slice(0, DLIMIT).map(d => {
+      const r = BY(d.r), site = okSite(r.site), hhNow = ONLY.has('hh') && d.hh != null && d.menu !== 'happy-hour';
+      const money2 = hhNow ? money(d.hh) + (Number(d.price) !== Number(d.hh) && d.price != null ? '<s aria-label="regular price ' + money(d.price) + '">' + money(d.price) + '</s>' : '')
+        : d.price != null ? (d.how ? '<i>' + esc(d.how) + '</i> ' : '') + money(d.price) : '';
+      const tag = (d.menu === 'happy-hour' || hhNow ? '<span class="dt hh">Happy Hour</span>' : d.menu === 'brunch' ? '<span class="dt">Brunch</span>' : '')
+        + (d.ayce ? ' <span class="dt ay">' + (drinks ? 'Bottomless' : 'All you can eat') + '</span>' : '');
       const href = site ? site + '/menu?dish=' + encodeURIComponent(d.slug) : null;
       return (href ? '<a class="dcard" href="' + esc(href) + '" target="_blank" rel="noopener" data-r="' + esc(d.r) + '">' : '<div class="dcard" data-r="' + esc(d.r) + '">')
         + '<div class="dph">' + dishPhoto(d, r, 384) + '</div>'
@@ -406,7 +478,7 @@ function renderDishes(){
         + '<div class="dr">' + esc(r.name) + (r.demo ? ' <span class="demo" title="Not a real restaurant">DEMO</span>' : (r.neighborhood ? ' · ' + esc(r.neighborhood) : '')) + (tag ? ' ' + tag : '') + '</div>'
         + '<div class="dl">' + dishRating(d) + '<span class="dp">' + money2 + '</span></div></div>'
         + (href ? '</a>' : '</div>');
-    }).join('') + (DSHOWN.length > DLIMIT ? '<button type="button" class="more" id="more-d">Show more dishes (' + (DSHOWN.length - DLIMIT) + ')</button>' : '');
+    }).join('') + (DSHOWN.length > DLIMIT ? '<button type="button" class="more" id="more-d">Show more' + word(2) + ' (' + (DSHOWN.length - DLIMIT) + ')</button>' : '');
     const m = document.getElementById('more-d'); if(m) m.addEventListener('click', () => { DLIMIT += 40; renderDishes(); });
   }
   // the map: the restaurants with one of these dishes
@@ -415,7 +487,7 @@ function renderDishes(){
 }
 async function loadDishes(){
   if(DISHES_STATE === 'loading' || DISHES_STATE === 'ready') return;
-  DISHES_STATE = 'loading'; if(VIEW === 'dishes') renderDishes();
+  DISHES_STATE = 'loading'; if(isList()) renderDishes();
   try{
     const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/fr_dishes', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY, Authorization:'Bearer ' + SUPABASE_KEY }, body:'{}' });
     const data = await res.json().catch(() => null);
@@ -425,31 +497,43 @@ async function loadDishes(){
       CATS = data.categories.filter(c => c && typeof c.key === 'string' && typeof c.label === 'string');
       DISHES = data.dishes.filter(d => d && typeof d.name === 'string' && typeof d.slug === 'string' && typeof d.r === 'string');
       if(CAT && !CATS.some(c => c.key === CAT)) CAT = '';
+      OPTS_READY = !!data.notes && typeof data.notes === 'object';                    // migration 52 is in
+      NOTES = OPTS_READY ? data.notes : {};
       DISHES_STATE = 'ready';
+      // a shared search for a kind of the other tab (?kind=margaritas from before Drinks had its own tab): that tab
+      const k = CATS.find(c => c.key === CAT);
+      if(k && isList() && k.side !== SIDE()) setView(k.side === 'drinks' ? 'drinks' : 'dishes');
     }
   }catch(e){ DISHES_STATE = 'error'; }
-  if(VIEW === 'dishes') renderDishes();
+  if(isList()) renderDishes();
   window.FR_DISHES_READY = true;
 }
-// The address keeps what is shown (?find=dishes&kind=steak&q=…), so a search can be shared.
+// The address keeps what is shown (?find=dishes&kind=steak&only=hh,veg&q=…), so a search can be shared.
 function remember(){
   try{
     const u = new URL(location.href), q = document.getElementById('q').value.trim();
-    ['find', 'kind', 'q', 'sort'].forEach(k => u.searchParams.delete(k));
-    if(VIEW === 'dishes'){ u.searchParams.set('find', 'dishes'); if(CAT) u.searchParams.set('kind', CAT); if(SORT !== 'best') u.searchParams.set('sort', SORT); }
+    ['find', 'kind', 'q', 'sort', 'only'].forEach(k => u.searchParams.delete(k));
+    if(isList()){ u.searchParams.set('find', VIEW); if(CAT) u.searchParams.set('kind', CAT); if(SORT !== 'best') u.searchParams.set('sort', SORT);
+      if(ONLY.size) u.searchParams.set('only', [...ONLY].join(',')); }
     if(q) u.searchParams.set('q', q);
     history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
   }catch(e){}
 }
+const VIEWS = ['restaurants', 'dishes', 'drinks'];
 function setView(v, focus){
-  VIEW = v === 'dishes' ? 'dishes' : 'restaurants';
-  document.querySelectorAll('.seg [data-view]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === VIEW)));
-  document.getElementById('cuisine').hidden = VIEW === 'dishes';
-  document.getElementById('sort').hidden = VIEW !== 'dishes';
-  document.getElementById('chips').hidden = VIEW !== 'dishes';
-  document.getElementById('q').placeholder = VIEW === 'dishes' ? 'Steak, tacos, margarita…' : 'Restaurant, dish or neighborhood';
+  const was = VIEW;
+  VIEW = VIEWS.includes(v) ? v : 'restaurants';
+  // a kind belongs to one tab (Steak to Dishes, Margaritas to Drinks): another tab starts on All
+  if(was !== VIEW && CAT && CATS.length && !CATS.some(c => c.key === CAT && c.side === SIDE())) CAT = '';
+  document.querySelectorAll('.seg [data-view]').forEach(b => { const on = b.dataset.view === VIEW; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  document.getElementById('cuisine').hidden = isList();
+  document.getElementById('sort').hidden = !isList();
+  document.getElementById('chips').hidden = !isList();
+  if(!isList()) document.getElementById('opts').hidden = true;
+  document.getElementById('q').placeholder = VIEW === 'drinks' ? 'Margarita, mojito, beer…' : VIEW === 'dishes' ? 'Steak, tacos, guacamole…' : 'Restaurant, dish or neighborhood';
+  document.getElementById('sort').setAttribute('aria-label', VIEW === 'drinks' ? 'Order of the drinks' : 'Order of the dishes');
   DLIMIT = 40;
-  if(VIEW === 'dishes') loadDishes();
+  if(isList()) loadDishes();
   render(); remember();
   if(focus) document.getElementById('tab-' + VIEW).focus();
 }
@@ -463,7 +547,7 @@ function initMap(){
   MAP.on('click', () => MAP.scrollWheelZoom.enable());            // the wheel zooms once the map was clicked, not while scrolling past
   MAP.on('mouseout', () => MAP.scrollWheelZoom.disable());
 }
-function nDishes(slug){ const n = DSHOWN.filter(d => d.r === slug).length; return n + (n === 1 ? ' dish' : ' dishes'); }   // 29 Nov: a pin in Dishes
+function nDishes(slug){ const n = DSHOWN.filter(d => d.r === slug).length; return n + (VIEW === 'drinks' ? (n === 1 ? ' drink' : ' drinks') : (n === 1 ? ' dish' : ' dishes')); }   // 29 Nov: a pin in Dishes (30 Nov: Drinks)
 function drawPins(){
   if(!MAP) return;
   Object.values(MARKERS).forEach(m => m.remove()); MARKERS = {};
@@ -473,7 +557,7 @@ function drawPins(){
     if(!Number.isFinite(lat) || !Number.isFinite(lng)) return;
     const html = '<div class="fr-pin" data-slug="' + esc(r.slug) + '"><svg class="tear" viewBox="-22 -50 44 54" aria-hidden="true"><path d="M0 2 C-5 -10 -19 -18 -19 -31 A19 19 0 1 1 19 -31 C19 -18 5 -10 0 2Z" fill="#C8170D" stroke="#FFFBF5" stroke-width="2.5"/>'
       + '<g transform="translate(0,-32)" fill="#FFFBF5"><rect x="-1.8" y="-2" width="3.6" height="14" rx="1.5"/><path d="M-7.5 -11v6a7.5 7.5 0 0 0 15 0v-6h-2.4v6h-1.9v-6h-2v6h-1.4v-6h-2v6h-1.9v-6z"/></g></svg>'
-      + '<div class="tag">' + (VIEW === 'dishes' ? esc(r.name) + '<small>' + nDishes(r.slug) + (r.demo ? ' · demo' : '') + '</small>'
+      + '<div class="tag">' + (isList() ? esc(r.name) + '<small>' + nDishes(r.slug) + (r.demo ? ' · demo' : '') + '</small>'
         : (i + 1) + ' · ' + esc(r.name) + (r.demo ? '<small>Demo restaurant</small>' : (r.neighborhood ? '<small>' + esc(r.neighborhood) + '</small>' : ''))) + '</div></div>';
     const m = L.marker([lat, lng], { icon:L.divIcon({ html:html, className:'', iconSize:[0, 0], iconAnchor:[0, 0] }), keyboard:true, title:r.name, riseOnHover:true }).addTo(MAP);
     m.on('click', () => { hot(r.slug, true); openSheet(r.slug); });
@@ -539,14 +623,21 @@ document.getElementById('q').addEventListener('input', () => { DLIMIT = 40; rend
 document.getElementById('cuisine').addEventListener('change', render);
 document.getElementById('sort').addEventListener('change', ev => { SORT = ev.target.value === 'price' ? 'price' : 'best'; DLIMIT = 40; render(); remember(); });
 document.querySelectorAll('.seg [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
-document.querySelector('.seg').addEventListener('keydown', ev => {           // the arrows move between the two tabs
-  if(ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
-  ev.preventDefault(); setView(VIEW === 'dishes' ? 'restaurants' : 'dishes', true);
+document.querySelector('.seg').addEventListener('keydown', ev => {           // the arrows move between the three tabs (Home, End)
+  if(!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
+  const i = VIEWS.indexOf(VIEW), j = ev.key === 'Home' ? 0 : ev.key === 'End' ? VIEWS.length - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length;
+  ev.preventDefault(); setView(VIEWS[j], true);
 });
 document.querySelectorAll('[data-view-link]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); setView(a.dataset.viewLink); document.getElementById('list').scrollIntoView({ behavior:'smooth' }); }));
 document.getElementById('chips').addEventListener('click', ev => {
   const c = ev.target.closest('[data-cat]'); if(!c) return;
   CAT = c.dataset.cat === CAT ? '' : c.dataset.cat; DLIMIT = 40; renderDishes(); remember();
+});
+document.getElementById('opts').addEventListener('click', ev => {            // 30 Nov: Happy Hour, Brunch, Veggie, All you can eat
+  const b = ev.target.closest('[data-opt]'); if(!b || b.disabled) return;
+  const k = b.dataset.opt; if(ONLY.has(k)) ONLY.delete(k); else ONLY.add(k);
+  DLIMIT = 40; renderDishes(); remember();
+  const again = document.querySelector('#opts [data-opt="' + k + '"]'); if(again) again.focus({ preventScroll:true });
 });
 document.getElementById('cards').addEventListener('mouseover', ev => { const c = ev.target.closest('.dcard'); if(c) hot(c.dataset.r, false); });
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -574,7 +665,8 @@ async function load(){
 (function(){                                     // ?find=dishes&kind=steak&q=… (a shared search)
   try{
     const p = new URLSearchParams(location.search);
-    if(p.get('find') === 'dishes' || p.get('kind')) VIEW = 'dishes';
+    if(p.get('find') === 'dishes' || p.get('find') === 'drinks' || p.get('kind')) VIEW = p.get('find') === 'drinks' ? 'drinks' : 'dishes';
+    (p.get('only') || '').split(',').forEach(o => { if(OPT_TEST[o]) ONLY.add(o); });
     if(/^[a-z][a-z-]{1,23}$/.test(p.get('kind') || '')) CAT = p.get('kind');
     if(p.get('sort') === 'price'){ SORT = 'price'; document.getElementById('sort').value = 'price'; }
     if(p.get('q')) document.getElementById('q').value = p.get('q').slice(0, 80);
