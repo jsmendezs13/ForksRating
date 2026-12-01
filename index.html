@@ -81,6 +81,33 @@ h1 span{color:var(--red)}
 .opt[aria-pressed="true"] small{color:rgba(245,238,227,.75)}
 .opt:disabled{opacity:.42;cursor:default;border-style:dashed}
 .opt:focus-visible,.seg button:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* 30 Nov 2026 (Sebastian's pick: two drop-downs, their choices as tiles): the Drinks' Kind ▾ and Made with ▾ */
+.dd{position:relative;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.dd[hidden]{display:none}
+.dd.one{grid-template-columns:1fr}
+.dd .ddb.l3{grid-column:1 / -1}
+.dd .ddb[hidden]{display:none}
+.ddb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:7px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.ddb small{display:block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:1px}
+.ddb b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ddb > span{min-width:0}
+.ddb i{font-style:normal;font-size:12px;flex:none;transition:transform .15s}
+.ddb[aria-expanded="true"] i{transform:rotate(180deg)}
+.ddb.on{border-color:var(--red)}.ddb.on b{color:var(--red)}
+.ddb:focus-visible,.gt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(43,33,26,.28);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pop[hidden]{display:none}
+.gt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#FFFDF9;color:var(--ink);font:600 14px/1.2 var(--sans);text-align:left;cursor:pointer;min-width:0}
+.gt .gi{font-size:19px;flex:none}
+.gt .gl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gt small{margin-left:auto;color:var(--mute);font-weight:500;font-size:12px;flex:none}
+.gt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}.gt[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.gt:disabled{opacity:.42;cursor:default}
+.opts.pills{display:flex;gap:6px;margin:0 0 12px}
+.opts.pills .opt{flex:1 1 auto;flex-direction:row;min-height:0;gap:5px;padding:7px 8px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;white-space:nowrap}
+.opts.pills .opt .oi{font-size:14px}
+.opts.pills .opt small{display:none}
+.opts.pills .opt[aria-pressed="true"]{border-color:var(--ink)}
 .dt.hh{background:#FFE27A;border-color:#FFE27A;color:var(--ink)}
 .dt.ay{color:#2D6A2E;border-color:rgba(45,106,46,.4)}
 .dp s{font-weight:400;font-size:12.5px;color:var(--mute);margin-left:4px}
@@ -144,7 +171,7 @@ h1 span{color:var(--red)}
 @keyframes sk{to{background-position:-200% 0}}
 
 /* the map (Leaflet + OpenStreetMap, warmed to the page's colours) */
-.mapcol{position:relative;min-width:0}
+.mapcol{position:relative;min-width:0;isolation:isolate}       /* the map's own layers stay under the drop-downs' tiles */
 .mapwrap{position:sticky;top:24px;height:calc(100vh - 140px);min-height:460px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(43,33,26,.12);background:var(--water)}
 #map{position:absolute;inset:0;background:var(--water)}
 .fr-tiles{filter:grayscale(.45) sepia(.22) saturate(.9) brightness(1.04) contrast(.96)}
@@ -212,6 +239,10 @@ body.locked{overflow:hidden}
   .seg button{padding:9px 6px}
   .opts{gap:6px;margin:10px 0 0}
   .opt{font-size:12.5px;min-height:60px;padding:7px 3px}
+  .dd{margin:10px 0 10px}
+  .opts.pills{margin:0}
+  .opts.pills .opt{padding:7px 6px;font-size:12px}
+  .gt{font-size:13.5px;padding:9px 8px;gap:6px}
   .chips{margin:10px 0 0}
   .dcard{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px}
   .dph{height:92px}
@@ -256,6 +287,14 @@ body.locked{overflow:hidden}
           <input id="q" type="search" placeholder="Restaurant, dish or neighborhood" autocomplete="off" aria-label="Find a restaurant, a dish or a neighborhood"></label>
         <select id="cuisine" class="sel" aria-label="Cuisine"><option value="">All cuisines</option></select>
         <select id="sort" class="sel" aria-label="Order of the dishes" hidden><option value="best">Best rated</option><option value="price">Lowest price</option></select>
+      </div>
+      <div class="dd" id="dd" hidden>
+        <button type="button" class="ddb" id="dd-kind" aria-haspopup="true" aria-expanded="false" aria-controls="pop-kind"><span><small>Kind</small><b id="dd-kind-v">All drinks</b></span><i aria-hidden="true">▾</i></button>
+        <button type="button" class="ddb" id="dd-with" aria-haspopup="true" aria-expanded="false" aria-controls="pop-with"><span><small>Made with</small><b id="dd-with-v">Any spirit</b></span><i aria-hidden="true">▾</i></button>
+        <button type="button" class="ddb l3" id="dd-type" aria-haspopup="true" aria-expanded="false" aria-controls="pop-type" hidden><span><small>Type</small><b id="dd-type-v">Any</b></span><i aria-hidden="true">▾</i></button>
+        <div class="pop" id="pop-kind" role="group" aria-label="Kind of drink" hidden></div>
+        <div class="pop" id="pop-with" role="group" aria-label="Made with" hidden></div>
+        <div class="pop" id="pop-type" role="group" aria-label="Type" hidden></div>
       </div>
       <div class="opts" id="opts" role="group" aria-label="Show only" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Kinds of dishes" hidden></div>
@@ -308,6 +347,44 @@ let ONLY = new Set(), NOTES = {}, OPTS_READY = false;
 const OPTS = { food:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['veg', '🌱', 'Veggie'], ['ayce', '🍽️', 'All you can eat']],
                drinks:[['hh', '🍻', 'Happy Hour'], ['brunch', '🥂', 'Brunch'], ['ayce', '♾️', 'All you can drink']] };   // 30 Nov 01:42: "instead of Bottomless, set All you can drink"
 const isList = () => VIEW === 'dishes' || VIEW === 'drinks';
+// 30 Nov 2026 (migration 54): the Drinks' "Made with" (WITH: '' = any spirit). The drinks' kinds and the spirits come in
+// his order; each drink's spirits are 'with' (a bourbon, scotch or rye is a whiskey too).
+let WITH = '', WITH_READY = false, POP = null;
+const SPIRITS = [['vodka', '❄️', 'Vodka'], ['tequila', '🌵', 'Tequila'], ['mezcal', '🔥', 'Mezcal'], ['rum', '🏝️', 'Rum'], ['gin', '🌿', 'Gin'], ['whiskey', '🥃', 'Whiskey'],
+                 ['bourbon', '🌽', 'Bourbon'], ['scotch', '🏔️', 'Scotch'], ['rye', '🌾', 'Rye'], ['sake', '🍶', 'Sake'], ['brandy', '🍇', 'Brandy']];
+const KIND_ICON = { cocktails:'🍹', frozen:'🧊', 'hot-cocktails':'♨️', draft:'🍺', beer:'🍾', party:'🎉', shots:'🥃', spirits:'🫗', wine:'🍷', sparkling:'🥂', mocktails:'🍓', 'no-alcohol':'🥤',
+                    margaritas:'🍸', mojitos:'🍃', sangria:'🍷', tequila:'🌵', whiskey:'🥃', vodka:'❄️', rum:'🏝️', gin:'🌿' };
+const madeWith = d => Array.isArray(d.with) ? d.with : [];
+// 30 Nov 02:29–02:37: what opens under each Kind — Made with (the mixed drinks, and All drinks), Style (the beers), Type
+// (wines, non-alcoholic), Served as (party drinks), Spirit (Spirits, and then its own Type: Tequila → Blanco, Reposado…).
+// Each list starts with "Any …" ("add to all of them, the option for all of them … any something"). TYPE: '' = any.
+const LEVEL = { '':['with', 'Made with', 'Any spirit'], cocktails:['with', 'Made with', 'Any spirit'], frozen:['with', 'Made with', 'Any spirit'],
+  'hot-cocktails':['with', 'Made with', 'Any spirit'], shots:['with', 'Made with', 'Any spirit'], spirits:['with', 'Spirit', 'Any spirit'],
+  draft:['type', 'Style', 'Any style'], beer:['type', 'Style', 'Any style'], wine:['type', 'Type', 'Any wine'], sparkling:['type', 'Type', 'Any sparkling'],
+  party:['type', 'Served as', 'Any party drink'], 'no-alcohol':['type', 'Type', 'Any type'] };
+let TYPE = '', TYPES = [];
+const TYPE_ICON = { lager:'🍺', pilsner:'🌼', ipa:'🌲', 'pale-ale':'🍻', amber:'🍁', wheat:'🌾', stout:'☕', sour:'🍋', cider:'🍏', seltzer:'💧',
+  red:'🔴', white:'⚪', rose:'🌸', orange:'🍊', champagne:'🍾', prosecco:'🥂', cava:'☀️', brut:'💎', moscato:'🍑',
+  tower:'🗼', pitcher:'🏺', bucket:'🧊', fishbowl:'🐠', sodas:'🥤', juices:'🍉', 'na-beer':'🍺', 'coffee-tea':'☕',
+  blanco:'⚪', reposado:'🟡', anejo:'🟠', 'extra-anejo':'🟤', cristalino:'💎', joven:'⚪', gold:'🟡', dark:'🟤', spiced:'🌶️', aged:'⏳',
+  american:'🦅', irish:'☘️', canadian:'🍁', japanese:'🗻', 'single-malt':'⛰️', blended:'🔀', cognac:'🍇', pisco:'🍋', armagnac:'🍂',
+  junmai:'🍚', ginjo:'🌸', daiginjo:'💮', nigori:'☁️' };
+const typesOf = p => TYPES.filter(t => t.p === p);
+const levelOf = c => WITH_READY ? LEVEL[c] || null : null;
+const spiritLabel = k => (SPIRITS.find(x => x[0] === k) || [, , ''])[2];
+// the third level: a Spirit's own types (Tequila → Blanco…); '' when there are none
+const level3 = () => CAT === 'spirits' && WITH && typesOf(WITH).length ? WITH : '';
+// what is chosen must fit together: Made with only where it is the level, a type only from its own list
+function levelFix(){
+  const lv = levelOf(CAT);
+  if(!lv || lv[0] !== 'with') WITH = '';
+  if(WITH && !SPIRITS.some(x => x[0] === WITH)) WITH = '';
+  const parent = lv && lv[0] === 'type' ? CAT : level3();
+  if(TYPE && !(parent && typesOf(parent).some(t => t.k === TYPE))) TYPE = '';
+}
+// links from before (Margaritas, Tequila & Mezcal… were kinds of drinks): their kind now, and what they are made with
+const OLD_KIND = { margaritas:['cocktails', ''], mojitos:['cocktails', ''], sangria:['cocktails', ''], tequila:['spirits', 'tequila'], whiskey:['spirits', 'whiskey'],
+                   vodka:['spirits', 'vodka'], rum:['spirits', 'rum'], gin:['spirits', 'gin'] };
 const SIDE = () => VIEW === 'drinks' ? 'drinks' : 'food';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -434,22 +511,28 @@ function renderDishes(){
   // the buttons: how many there would be with each one pressed (with the others pressed and the kind chosen)
   const opts = optsHere(), optEl = document.getElementById('opts');
   [...ONLY].forEach(o => { if(!opts.some(x => x[0] === o)) ONLY.delete(o); });          // Veggie is not a drinks' button
-  optEl.hidden = !opts.length; optEl.classList.toggle('three', opts.length === 3);
+  if(drinks) levelFix();
+  const withOk = d => !drinks || ((!WITH || madeWith(d).includes(WITH)) && (!TYPE || d.type === TYPE));
+  optEl.hidden = !opts.length; optEl.classList.toggle('three', opts.length === 3); optEl.classList.toggle('pills', drinks);
   optEl.innerHTML = opts.map(([k, icon, label]) => {
-    const on = ONLY.has(k), n = onOpts(hits, new Set([...ONLY, k])).filter(d => !CAT || d.cat === CAT).length;
+    const on = ONLY.has(k), n = onOpts(hits, new Set([...ONLY, k])).filter(d => (!CAT || d.cat === CAT) && withOk(d)).length;
     return '<button type="button" class="opt" data-opt="' + k + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '')
       + ' aria-label="' + esc(label) + ', ' + n + word(n) + '"><span class="oi" aria-hidden="true">' + icon + '</span>' + esc(label) + '<small aria-hidden="true">' + n + '</small></button>';
   }).join('');
   const pool = onOpts(hits, ONLY);
-  // the kinds of this tab with something in them (for what is typed and the buttons pressed)
-  const counts = {}; pool.forEach(d => { counts[d.cat] = (counts[d.cat] || 0) + 1; });
-  if(CAT && !counts[CAT]) counts[CAT] = 0;
-  const kinds = CATS.filter(c => counts[c.key] !== undefined && (c.side === side || c.key === CAT));
-  chips.setAttribute('aria-label', drinks ? 'Kinds of drinks' : 'Kinds of dishes');
-  chips.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="' + (!CAT) + '">All <small>' + pool.length + '</small></button>'
-    + kinds.map(c => '<button type="button" class="chip" data-cat="' + esc(c.key) + '" aria-pressed="' + (CAT === c.key) + '">'
-      + esc(c.label) + ' <small>' + counts[c.key] + '</small></button>').join('');
-  DSHOWN = pool.filter(d => !CAT || d.cat === CAT).sort(dishOrder);
+  if(drinks){ ddDraw(pool); chips.hidden = true; chips.innerHTML = ''; }
+  else {
+    // the kinds of this tab with something in them (for what is typed and the buttons pressed)
+    const counts = {}; pool.forEach(d => { counts[d.cat] = (counts[d.cat] || 0) + 1; });
+    if(CAT && !counts[CAT]) counts[CAT] = 0;
+    const kinds = CATS.filter(c => counts[c.key] !== undefined && (c.side === side || c.key === CAT));
+    chips.hidden = false;
+    chips.setAttribute('aria-label', 'Kinds of dishes');
+    chips.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="' + (!CAT) + '">All <small>' + pool.length + '</small></button>'
+      + kinds.map(c => '<button type="button" class="chip" data-cat="' + esc(c.key) + '" aria-pressed="' + (CAT === c.key) + '">'
+        + esc(c.label) + ' <small>' + counts[c.key] + '</small></button>').join('');
+  }
+  DSHOWN = pool.filter(d => (!CAT || d.cat === CAT) && withOk(d)).sort(dishOrder);
   const rs = [...new Set(DSHOWN.map(d => d.r))];
   // when the Happy Hour and the Brunch are served, at the restaurants in the list
   const when = [['hh', 'Happy Hour'], ['brunch', 'Brunch']].filter(([k]) => ONLY.has(k))
@@ -463,7 +546,7 @@ function renderDishes(){
       : (drinks ? 'No drink' : 'No dish') + ' matches ' + (raw.trim() ? '“' + esc(raw.trim()) + '”' : 'these choices') + ' yet.')
       + (listed.length && any ? '<br><button class="btn" type="button" id="clear-d">Show all the' + (drinks ? ' drinks' : ' dishes') + '</button>' : '') + '</div>';
     const c = document.getElementById('clear-d');
-    if(c) c.addEventListener('click', () => { ONLY.clear(); CAT = ''; document.getElementById('q').value = ''; DLIMIT = 40; renderDishes(); remember(); });
+    if(c) c.addEventListener('click', () => { ONLY.clear(); CAT = ''; WITH = ''; TYPE = ''; document.getElementById('q').value = ''; DLIMIT = 40; renderDishes(); remember(); });
   } else {
     cards.innerHTML = notes + DSHOWN.slice(0, DLIMIT).map(d => {
       const r = BY(d.r), site = okSite(r.site), hhNow = ONLY.has('hh') && d.hh != null && d.menu !== 'happy-hour';
@@ -488,6 +571,66 @@ function renderDishes(){
   SHOWN = ALL.filter(r => rs.includes(r.slug));
   drawPins();
 }
+// The Drinks' drop-downs: Kind ▾ (All drinks, Cocktails, Frozen…), then what opens under that kind (Made with ▾, Style ▾,
+// Type ▾, Served as ▾ or Spirit ▾), and for a spirit with its own types a third one (Tequila → Blanco, Reposado…). Each
+// opens its choices as tiles in two columns under the boxes, "Any …" first, with how many drinks each would show (with what
+// is typed, the buttons pressed and the boxes before it); a choice with none is greyed out. A tap chooses and closes.
+function ddDraw(pool){
+  const kinds = CATS.filter(c => c.side === 'drinks');
+  if(CAT && !kinds.some(c => c.key === CAT)) CAT = '';
+  const withOk = d => !WITH || madeWith(d).includes(WITH), catPool = pool.filter(d => !CAT || d.cat === CAT);
+  const tile = (k, icon, label, n, on) => '<button type="button" class="gt" data-k="' + esc(k) + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '')
+    + ' aria-label="' + esc(label) + ', ' + n + (n === 1 ? ' drink' : ' drinks') + '"><span class="gi" aria-hidden="true">' + icon + '</span><span class="gl">' + esc(label) + '</span><small aria-hidden="true">' + n + '</small></button>';
+  // a kind keeps Made with if Made with is its level too (All drinks · Tequila → Cocktails · Tequila); the others start again
+  const kindN = key => pool.filter(d => (!key || d.cat === key) && (levelOf(key) && levelOf(key)[0] === 'with' ? withOk(d) : true)).length;
+  document.getElementById('pop-kind').innerHTML = tile('', '🍸', 'All drinks', kindN(''), !CAT)
+    + kinds.map(c => tile(c.key, KIND_ICON[c.key] || '🍸', c.label, kindN(c.key), CAT === c.key)).join('');
+  const kl = CAT ? catLabel(CAT) : 'All drinks', box = (id, small, value, on) => {
+    const b = document.getElementById('dd-' + id); b.querySelector('small').textContent = small;
+    document.getElementById('dd-' + id + '-v').textContent = value; b.classList.toggle('on', on); b.setAttribute('aria-label', small + ': ' + value);
+    document.getElementById('pop-' + id).setAttribute('aria-label', small);
+  };
+  box('kind', 'Kind', kl, !!CAT);
+  // the second box: what opens under this kind
+  const lv = levelOf(CAT), w2 = document.getElementById('dd-with');
+  w2.hidden = !lv;
+  if(lv && lv[0] === 'with'){
+    document.getElementById('pop-with').innerHTML = tile('', '✨', lv[2], catPool.length, !WITH)
+      + SPIRITS.map(([k, icon, label]) => tile(k, icon, label, catPool.filter(d => madeWith(d).includes(k)).length, WITH === k)).join('');
+    box('with', lv[1], WITH ? spiritLabel(WITH) : lv[2], !!WITH);
+  } else if(lv){
+    const list = typesOf(CAT), on = list.find(t => t.k === TYPE);
+    document.getElementById('pop-with').innerHTML = tile('', '✨', lv[2], catPool.length, !TYPE)
+      + list.map(t => tile(t.k, TYPE_ICON[t.k] || '•', t.l, catPool.filter(d => d.type === t.k).length, TYPE === t.k)).join('');
+    box('with', lv[1], on ? on.l : lv[2], !!on);
+  } else document.getElementById('pop-with').innerHTML = '';
+  // the third box: a spirit's own types
+  const p3 = level3(), w3 = document.getElementById('dd-type');
+  w3.hidden = !p3;
+  if(p3){
+    const list = typesOf(p3), on = list.find(t => t.k === TYPE), pool3 = catPool.filter(withOk), any = 'Any ' + spiritLabel(p3).toLowerCase();
+    document.getElementById('pop-type').innerHTML = tile('', '✨', any, pool3.length, !TYPE)
+      + list.map(t => tile(t.k, TYPE_ICON[p3 + ':' + t.k] || TYPE_ICON[t.k] || '•', t.l, pool3.filter(d => d.type === t.k).length, TYPE === t.k)).join('');
+    box('type', 'Type', on ? on.l : any, !!on);
+  } else document.getElementById('pop-type').innerHTML = '';
+  if(POP && document.getElementById('dd-' + POP).hidden) popClose(false);
+  document.getElementById('dd').classList.toggle('one', !lv);
+  document.getElementById('dd').hidden = false;
+}
+function popOpen(which){
+  const was = POP; popClose(false);
+  if(was === which) return;
+  POP = which;
+  document.getElementById('pop-' + which).hidden = false; document.getElementById('dd-' + which).setAttribute('aria-expanded', 'true');
+  const first = document.querySelector('#pop-' + which + ' .gt[aria-pressed="true"]') || document.querySelector('#pop-' + which + ' .gt:not(:disabled)');
+  if(first) first.focus({ preventScroll:true });
+}
+function popClose(focus){
+  if(!POP) return;
+  const which = POP; POP = null;
+  document.getElementById('pop-' + which).hidden = true; document.getElementById('dd-' + which).setAttribute('aria-expanded', 'false');
+  if(focus) document.getElementById('dd-' + which).focus({ preventScroll:true });
+}
 async function loadDishes(){
   if(DISHES_STATE === 'loading' || DISHES_STATE === 'ready') return;
   DISHES_STATE = 'loading'; if(isList()) renderDishes();
@@ -499,8 +642,12 @@ async function loadDishes(){
       if(!res.ok || !data || !Array.isArray(data.dishes) || !Array.isArray(data.categories)) throw new Error('bad answer');
       CATS = data.categories.filter(c => c && typeof c.key === 'string' && typeof c.label === 'string');
       DISHES = data.dishes.filter(d => d && typeof d.name === 'string' && typeof d.slug === 'string' && typeof d.r === 'string');
+      WITH_READY = CATS.some(c => c.key === 'mocktails');                             // migration 54 is in: Made with
+      TYPES = Array.isArray(data.types) ? data.types.filter(t => t && typeof t.p === 'string' && typeof t.k === 'string' && typeof t.l === 'string') : [];
+      if(CAT && OLD_KIND[CAT] && !CATS.some(c => c.key === CAT)){ if(WITH_READY && OLD_KIND[CAT][1]) WITH = OLD_KIND[CAT][1]; CAT = OLD_KIND[CAT][0]; }
       if(CAT && !CATS.some(c => c.key === CAT)) CAT = '';
       OPTS_READY = !!data.notes && typeof data.notes === 'object';                    // migration 52 is in
+      if(!WITH_READY){ WITH = ''; TYPE = ''; }
       NOTES = OPTS_READY ? data.notes : {};
       DISHES_STATE = 'ready';
       // a shared search for a kind of the other tab (?kind=margaritas from before Drinks had its own tab): that tab
@@ -515,9 +662,9 @@ async function loadDishes(){
 function remember(){
   try{
     const u = new URL(location.href), q = document.getElementById('q').value.trim();
-    ['find', 'kind', 'q', 'sort', 'only'].forEach(k => u.searchParams.delete(k));
+    ['find', 'kind', 'q', 'sort', 'only', 'with', 'type'].forEach(k => u.searchParams.delete(k));
     if(isList()){ u.searchParams.set('find', VIEW); if(CAT) u.searchParams.set('kind', CAT); if(SORT !== 'best') u.searchParams.set('sort', SORT);
-      if(ONLY.size) u.searchParams.set('only', [...ONLY].join(',')); }
+      if(ONLY.size) u.searchParams.set('only', [...ONLY].join(',')); if(VIEW === 'drinks' && WITH) u.searchParams.set('with', WITH); if(VIEW === 'drinks' && TYPE) u.searchParams.set('type', TYPE); }
     if(q) u.searchParams.set('q', q);
     history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
   }catch(e){}
@@ -533,6 +680,7 @@ function setView(v, focus){
   document.getElementById('sort').hidden = !isList();
   document.getElementById('chips').hidden = !isList();
   if(!isList()) document.getElementById('opts').hidden = true;
+  if(VIEW !== 'drinks'){ document.getElementById('dd').hidden = true; popClose(false); }
   document.getElementById('q').placeholder = VIEW === 'drinks' ? 'Margarita, mojito, beer…' : VIEW === 'dishes' ? 'Steak, tacos, guacamole…' : 'Restaurant, dish or neighborhood';
   document.getElementById('sort').setAttribute('aria-label', VIEW === 'drinks' ? 'Order of the drinks' : 'Order of the dishes');
   DLIMIT = 40;
@@ -636,6 +784,27 @@ document.getElementById('chips').addEventListener('click', ev => {
   const c = ev.target.closest('[data-cat]'); if(!c) return;
   CAT = c.dataset.cat === CAT ? '' : c.dataset.cat; DLIMIT = 40; renderDishes(); remember();
 });
+document.getElementById('dd-kind').addEventListener('click', () => popOpen('kind'));
+document.getElementById('dd-with').addEventListener('click', () => popOpen('with'));
+document.getElementById('dd-type').addEventListener('click', () => popOpen('type'));
+['kind', 'with', 'type'].forEach(w => document.getElementById('pop-' + w).addEventListener('click', ev => {
+  const t = ev.target.closest('.gt'); if(!t || t.disabled) return;
+  const k = t.dataset.k, lv = levelOf(CAT);
+  if(w === 'kind'){ if(k !== CAT){ CAT = k; TYPE = ''; if(!(levelOf(CAT) && levelOf(CAT)[0] === 'with')) WITH = ''; } }
+  else if(w === 'with' && lv && lv[0] === 'with'){ if(k !== WITH){ WITH = k; TYPE = ''; } }
+  else TYPE = k;
+  popClose(true); DLIMIT = 40; renderDishes(); remember();
+}));
+document.addEventListener('click', ev => { if(POP && !ev.target.closest('#dd')) popClose(false); });
+document.addEventListener('keydown', ev => {
+  if(!POP) return;
+  if(ev.key === 'Escape'){ ev.stopPropagation(); popClose(true); return; }
+  if(!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) return;          // the arrows move between the tiles
+  const tiles = [...document.querySelectorAll('#pop-' + POP + ' .gt:not(:disabled)')], i = tiles.indexOf(document.activeElement);
+  if(i < 0) return;
+  const step = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-2, ArrowDown:2 }[ev.key], j = Math.max(0, Math.min(tiles.length - 1, i + step));
+  ev.preventDefault(); tiles[j].focus();
+}, true);
 document.getElementById('opts').addEventListener('click', ev => {            // 30 Nov: Happy Hour, Brunch, Veggie, All you can eat
   const b = ev.target.closest('[data-opt]'); if(!b || b.disabled) return;
   const k = b.dataset.opt; if(ONLY.has(k)) ONLY.delete(k); else ONLY.add(k);
@@ -670,6 +839,8 @@ async function load(){
     const p = new URLSearchParams(location.search);
     if(p.get('find') === 'dishes' || p.get('find') === 'drinks' || p.get('kind')) VIEW = p.get('find') === 'drinks' ? 'drinks' : 'dishes';
     (p.get('only') || '').split(',').forEach(o => { if(OPT_TEST[o]) ONLY.add(o); });
+    if(SPIRITS.some(x => x[0] === p.get('with'))) WITH = p.get('with');
+    if(/^[a-z][a-z-]{1,23}$/.test(p.get('type') || '')) TYPE = p.get('type');           // checked against its list once the drinks are in
     if(/^[a-z][a-z-]{1,23}$/.test(p.get('kind') || '')) CAT = p.get('kind');
     if(p.get('sort') === 'price'){ SORT = 'price'; document.getElementById('sort').value = 'price'; }
     if(p.get('q')) document.getElementById('q').value = p.get('q').slice(0, 80);
